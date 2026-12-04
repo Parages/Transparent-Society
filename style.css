@@ -234,6 +234,13 @@ body.modal-open {
   }
 }
 
+@media (max-width: 700px) {
+  .picture-pery {
+    width: 94%;
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 560px) {
   body {
     padding: 12px;
@@ -300,4 +307,23 @@ body.modal-open {
   width: 20% ;  /* 建议给固定尺寸，避免过大 */
   height: auto;  /* 高度自适应 */
   z-index: 9999;  /* 确保浮在最上层 */
+}
+
+.up-bkk {
+  width: 30%;
+}
+
+.picture-gallery {
+  width: min(92%, 1100px);
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.picture-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }

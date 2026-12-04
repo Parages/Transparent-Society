@@ -42,12 +42,12 @@ const wallIntroText = document.getElementById('wallIntroText');
 
 const projectTitles = {
   1: '透明社会 | K的自救 | 恐怖的房子分享会 + 米粉汤 Transparent Society | K\'s Self-Rescue | A Terrifying House Sharing Session + Rice Noodle Soup',
-  2: 'Transparent Society | Web a Zine | Surfing, Creating, and Reading Together',
+  2: '透明社会 | 挖个志 Transparent Society | Web a Zine | Surfing, Creating, and Reading Together',
   3: '透明社会 | 去中心化服务器工作坊·上 | 下载 apt install！ Transparent Society | Decentralized Server Workshop Part 1 | Download apt install!',
   4: '透明社会 | 家是一个服务器 | 分享会与联线 | 在地茶配 Transparent Society | Home as a Server | Sharing Session & Online Connection | Local Tea Party',
   5: '透明社会 | 爱如飞鸟 | 与厄瓜多尔乐队pánico的现场连线 Transparent Society | Love Like a Bird | Live Connection with Ecuadorian Band Pánico',
   6: '透明社會 | 畢業變成失業 | 縫補易物救濟會 Transparent Society | Graduation Turns into Unemployment | Mentorship and Barter Relief Association',
-  7: 'Transparent Society | China Mobile | Web a Zine Vol.2',
+  7: '透明社会 | 中国移动 Transparent Society | China Mobile | Web a Zine Vol.2',
   8: '透明社会 | 师大公园募金音乐会 Transparent Society | Shida Park Fundraising Concert',
   9: '透明社会 | 二人转土生葡语转网路基建 Transparent Society | From Macanese Portuguese to Internet Infrastructure',
   10: '透明社会 | 如何把你的城市变成一个村庄 | 太阳能朋克制图师 Transparent Society | How to Turn Your City into a Village | Solarpunk Cartographer',
@@ -119,11 +119,7 @@ function renderWall(mode = 'mixed') {
       const title = document.createElement('h3');
       title.textContent = projectTitle;
 
-      const desc = document.createElement('p');
-      desc.textContent = '点击查看项目详情';
-
       meta.appendChild(title);
-      meta.appendChild(desc);
 
       card.addEventListener('click', () => {
         const folderName = String(projectId).padStart(2, '0');
@@ -217,3 +213,11 @@ sortProjectsBtn.addEventListener('click', () => {
 });
 
 renderWall('mixed');
+
+const randomUpImage = document.getElementById('randomUpImage');
+if (randomUpImage) {
+  const upImages = ['./bk2.png','./bkk2.png'];
+  const selectedImage = upImages[Math.floor(Math.random() * upImages.length)];
+  randomUpImage.src = selectedImage;
+  randomUpImage.classList.toggle('up-bkk', selectedImage.includes('bkk'));
+}
